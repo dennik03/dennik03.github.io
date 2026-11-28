@@ -1,0 +1,112 @@
+/* Убираем стандартные отступы и делаем черный фон */
+body {
+    margin: 0;
+    height: 100vh; /* Высота на весь экран */
+    background-color: #0b0d17; /* Цвет глубокого космоса */
+    display: flex;
+    justify-content: center; /* Центрируем по горизонтали */
+    align-items: center;     /* Центрируем по вертикали */
+    overflow: hidden;        /* Прячем полосы прокрутки */
+}
+
+/* Контейнер для всех космических объектов */
+.solar-system {
+    position: relative; /* Чтобы позиционировать орбиты внутри него */
+    width: 600px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Стили для Солнца */
+.sun {
+    width: 70px;
+    height: 70px;
+    background-color: #ffdd00; /* Ярко-желтый цвет */
+    border-radius: 50%;        /* Делаем из квадрата круг */
+    /* Добавляем свечение вокруг Солнца */
+    box-shadow: 0 0 40px #ff8800, 0 0 80px #ff4400; 
+    z-index: 10; /* Солнце всегда поверх орбит */
+}
+
+/* Общие правила для всех орбит */
+.orbit {
+    position: absolute; /* Накладываем орбиты друг на друга по центру */
+	
+    /* Тонкая пунктирная линия */
+    border: 1px dashed rgba(255, 255, 255, 0.2); 
+
+    border-radius: 50%;
+}
+
+/* Общие правила для всех планет */
+.planet {
+    position: absolute;
+    border-radius: 50%;
+    top: 50%; /* Ставим планету на линию орбиты */
+    transform: translateY(-50%); /* Точная центровка на линии */
+}
+
+/* --- МЕРКУРИЙ --- */
+.mercury-orbit {
+    width: 140px;
+    height: 140px;
+}
+.mercury {
+    width: 12px;
+    height: 12px;
+    background-color: #a8a8a8; /* Серый */
+    left: -6px; /* Половина ширины со знаком минус */
+}
+
+/* --- ЗЕМЛЯ --- */
+.earth-orbit {
+    width: 260px;
+    height: 260px;
+}
+.earth {
+    width: 22px;
+    height: 22px;
+    background-color: #2b82c9; /* Голубой */
+    box-shadow: 0 0 10px #2b82c9; /* Легкое свечение атмосферы */
+    left: -11px;
+}
+
+/* --- МАРС --- */
+.mars-orbit {
+    width: 380px;
+    height: 380px;
+}
+.mars {
+    width: 16px;
+    height: 16px;
+    background-color: #e25822; /* Красно-оранжевый */
+    left: -8px;
+}
+
+
+/* Описываем сценарий вращения */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);   /* Начальный угол */
+    }
+    to {
+        transform: rotate(360deg); /* Полный оборот */
+    }
+}
+
+/* Запускаем вращение для каждой орбиты с разной скоростью */
+.mercury-orbit {
+    /* Название | Время оборота | Плавность | Бесконечность */
+    animation: spin 4s linear infinite;
+}
+
+.earth-orbit {
+    animation: spin 10s linear infinite;
+}
+
+.mars-orbit {
+    animation: spin 18s linear infinite;
+}
+
+
